@@ -19,23 +19,7 @@ IF(WIN32)
 	SET(src_files ${src_files} ${win_src_files})
 ENDIF()
 
-SET(COMMON_FILES )
-
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/scgmsLib.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/referencedImpl.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/FilterLib.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/DeviceLib.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/SolverLib.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/UILib.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/FilesystemLib.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/hresult.c")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/lang/dstrings.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/iface/DeviceIface.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/utils/string_utils.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/rtl/Dynamic_Library.cpp")
-LIST(APPEND COMMON_FILES "${SMARTCGMS_COMMON_DIR}/scgms/utils/winapi_mapping.c")
-
-ADD_EXECUTABLE(pathfinder_test ${src_files} ${COMMON_FILES})
+ADD_EXECUTABLE(pathfinder_test ${src_files})
 
 set_target_properties(pathfinder_test
     PROPERTIES
@@ -44,4 +28,5 @@ set_target_properties(pathfinder_test
 )
 
 # Link against tproblem_udp, because we need classes from TProblemData and TProblemObjective
-target_link_libraries(pathfinder_test tproblem_udp)
+# The SmartCGMS runtime comes from scgms-common, the same archive tproblem_udp links
+target_link_libraries(pathfinder_test scgms-common tproblem_udp)

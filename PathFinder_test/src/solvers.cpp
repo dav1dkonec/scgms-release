@@ -44,6 +44,7 @@
 #include <iostream>
 #include <vector>
 #include <chrono>
+#include <cmath>
 #include <set>
 #include <numeric>
 #include <map>
@@ -216,7 +217,7 @@ void Run_Solver(const scgms::TSolver_Descriptor &desc, CCommon_Problem * working
 	result.least_objective_call_001.push_back(least_call_001);
 
 	const double local_fitness = working_problem->Calculate_Fitness(local_parameters.data());
-	if (isnan(local_fitness)) failed = true;
+	if (std::isnan(local_fitness)) failed = true;
 
 	result.optimum_fitness.push_back(optimum_fitness);
 	result.fitness.push_back(local_fitness);

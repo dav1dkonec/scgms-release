@@ -39,6 +39,7 @@
 #include "stats.h"
 
 #include <algorithm>
+#include <cmath>
 
 
 void CStats::Calculate_Stats() {
@@ -89,7 +90,7 @@ void CStats::Calculate_Stats() {
 			if (N > 1.5) N -= 1.5;
 			else if (N > 1.0) N -= 1.0;	//if not, try to fall back to Bessel's Correction at least
 
-			mStats.stddev = sqrt(mStats.stddev / N);
+			mStats.stddev = std::sqrt(mStats.stddev / N);
 		}
 	} else {
 		//on the paper, this branch would be unecessary
